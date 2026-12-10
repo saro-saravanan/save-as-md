@@ -19,6 +19,11 @@ export function createPageClient(api) {
       await ensureContent(tabId);
       return api.tabs.sendMessage(tabId, { type: 'toast', toast });
     },
+    // Lets the person pick the area that lists the pages, then returns the links in it.
+    async collectLinks(tabId) {
+      await ensureContent(tabId);
+      return api.tabs.sendMessage(tabId, { type: 'collect-links' });
+    },
     fetchInPage(tabId, urls) {
       return api.tabs.sendMessage(tabId, { type: 'fetch-in-page', urls });
     },

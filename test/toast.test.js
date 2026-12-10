@@ -16,6 +16,11 @@ describe('showToast', () => {
     expect(host()).toBeNull();
   });
 
+  it('gives a button its tooltip', () => {
+    showToast({ text: 'x', actions: [{ id: 'copy', label: 'Copy', title: 'Copy the Markdown' }] });
+    expect(shadow().querySelector('[data-id="copy"]').title).toBe('Copy the Markdown');
+  });
+
   it('resolves null after the timeout', async () => {
     const p = showToast({ text: 'x', timeoutMs: 1000 });
     vi.advanceTimersByTime(1000);

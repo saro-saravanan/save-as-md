@@ -121,6 +121,14 @@ describe('downloads writer', () => {
     expect(listeners.size).toBe(0);
   });
 
+  it('finds the full path of a saved file', async () => {
+    const { api } = fakeDownloads();
+    api.downloads.search = vi.fn(async ({ id }) => (id === 12 ? [{ id, filename: 'C:\\Downloads\\WebClips\\F\\a.md' }] : []));
+    const writer = createDownloadsWriter(api, {});
+    expect(await writer.pathOf(12)).toBe('C:\\Downloads\\WebClips\\F\\a.md');
+    await expect(writer.pathOf(99)).rejects.toThrow('no longer');
+  });
+
   it('picks a free folder name', async () => {
     const { api } = fakeDownloads();
     api.downloads.search = vi.fn(async ({ filenameRegex }) => (filenameRegex.includes('\\(2\\)') ? [] : [{ id: 9 }]));

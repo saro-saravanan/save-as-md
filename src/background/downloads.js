@@ -57,6 +57,12 @@ export function createDownloadsWriter(api, offscreen, { timeoutMs = 120000 } = {
         if (!taken.length) return candidate;
       }
     },
+    // The absolute path Chrome wrote the file to, for the notice's Copy as path.
+    async pathOf(id) {
+      const [item] = await api.downloads.search({ id });
+      if (!item?.filename) throw new Error('The saved file is no longer in Chrome\'s downloads.');
+      return item.filename;
+    },
     show(id) {
       api.downloads.show(id);
     },

@@ -4,6 +4,7 @@ import { createOffscreenClient } from './offscreen-client.js';
 import { createDownloadsWriter } from './downloads.js';
 import { getSettings, patchSettings, setSiteMode } from './settings.js';
 import { createPageClient } from './page-client.js';
+import { createTabsClient } from './tabs-client.js';
 
 const offscreen = createOffscreenClient(chrome);
 
@@ -21,6 +22,8 @@ const flow = createSaveFlow({
     await chrome.action.setBadgeText({ tabId, text: '' });
     await chrome.action.setTitle({ tabId, title: 'Save page as Markdown (right-click for more)' });
   },
+  tabs: createTabsClient(chrome),
+  sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now: () => new Date(),
   newId: () => crypto.randomUUID(),
 });

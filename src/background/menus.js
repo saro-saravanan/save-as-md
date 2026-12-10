@@ -3,11 +3,12 @@ import { getSettings } from './settings.js';
 
 const ACTION = ['action'];
 
-// Chrome allows 6 top-level items on the toolbar-button menu; this uses 4.
+// Chrome allows 6 top-level items on the toolbar-button menu; this uses 5.
 export function createMenus() {
   chrome.contextMenus.removeAll(() => {
     const add = (props) => chrome.contextMenus.create(props);
     add({ id: 'pick', contexts: ACTION, title: 'Pick an area to save…' });
+    add({ id: 'links', contexts: ACTION, title: 'Save every page linked in an area…' });
     add({ id: 'copy', contexts: ACTION, title: 'Copy page as Markdown' });
     add({ id: 'mode', contexts: ACTION, title: 'On this site, save' });
     add({ id: 'mode:auto', parentId: 'mode', contexts: ACTION, type: 'radio', checked: true, title: 'Automatically (article, else full page)' });
@@ -24,6 +25,7 @@ export function createMenus() {
 
 const SAVE_ITEMS = {
   pick: { scope: 'pick' },
+  links: { scope: 'links' },
   copy: { dest: 'clipboard' },
   'page:save': {},
   'page:selection': { scope: 'selection' },

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SaveMD",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Save any web page as clean Markdown with every image, in one click. Free, open source, and nothing leaves your computer.",
   "icons": {
     "16": "icons/icon-16.png",

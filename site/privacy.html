@@ -41,13 +41,14 @@
 <main id="main" class="panel policy">
   <div class="policy-inner">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated 2026-10-01</p>
+    <p class="updated">Last updated 2026-12-10</p>
     <p class="summary">SaveMD collects nothing and sends nothing anywhere. It runs entirely in your browser and writes the pages you save to your own computer.</p>
 
     <h2>What SaveMD does</h2>
     <ul>
       <li>When you click save (or use the shortcut or a menu item), it reads the page in that tab and turns it into Markdown.</li>
       <li>It downloads that page's images, directly from the sites that host them, so they can be saved next to the Markdown. On Reddit threads it also reads the thread's data from Reddit.</li>
+      <li>When you use <strong>Save every page linked in an area</strong> and choose to start, it opens each linked page on that site in a background tab, in your own browser and with your own sign-in, saves it the same way, and closes the tab when it's done. Nothing about those pages goes anywhere but your Downloads folder.</li>
       <li>Chrome writes the files to your Downloads folder. SaveMD never sees or keeps your other files.</li>
     </ul>
 
@@ -63,17 +64,17 @@
     <ul>
       <li>No analytics, tracking, ads or account.</li>
       <li>No server: nothing you save, and nothing about you, is sent to the developer or anyone else.</li>
-      <li>It doesn't read pages you haven't asked it to save.</li>
+      <li>It doesn't read pages you haven't asked it to save. For a linked-page save, that's the pages in the list you picked and agreed to save.</li>
     </ul>
 
     <h2>Why it asks for these permissions</h2>
     <table>
       <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Read and change data on all sites</th><td>To read the page you ask it to save, and to download that page's images from wherever they're hosted.</td></tr>
+        <tr><th scope="row">Read and change data on all sites</th><td>To read the page you ask it to save (or the pages a list you picked links to), and to download their images from wherever they're hosted.</td></tr>
         <tr><th scope="row">Manage your downloads</th><td>To write the saved page and its images into <code>Downloads\WebClips</code>, open a saved file, show its folder, and undo a save.</td></tr>
         <tr><th scope="row">Storage</th><td>To keep the settings and saved-page list described above, on your computer.</td></tr>
-        <tr><th scope="row">Context menus, scripting, clipboard</th><td>For the right-click menu items, to run the save on the page, and for Copy as Markdown.</td></tr>
+        <tr><th scope="row">Context menus, scripting, clipboard</th><td>For the right-click menu items, to run the save on the page, and for Copy as Markdown, Copy and Copy as path.</td></tr>
       </tbody>
     </table>
 

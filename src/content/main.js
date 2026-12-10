@@ -1,6 +1,7 @@
 import { runCapture } from './capture.js';
 import { showToast } from './toast.js';
 import { pickElement } from './picker.js';
+import { collectLinks } from '../lib/links.js';
 
 // Injected only when no live copy answers a ping (see page-client.js). Replace any older listener
 // rather than skipping: after an extension reload the old one is orphaned and can no longer reply.
@@ -27,6 +28,10 @@ chrome.runtime.onMessage.addListener(window.__savemdListener);
 async function handle(msg) {
   if (msg.type === 'capture') {
     return runCapture(msg, { doc: document, url: location.href, fetchImpl: (...a) => fetch(...a), pickElement, selectionHtml });
+  }
+  if (msg.type === 'collect-links') {
+    const el = await pickElement(document, { hint: 'Click the list of pages to save · ↑ to widen · Esc to cancel' });
+    return el ? collectLinks(el, location.href) : { cancelled: true };
   }
   if (msg.type === 'toast') return showToast(msg.toast);
   if (msg.type === 'fetch-in-page') return fetchInPage(msg.urls);

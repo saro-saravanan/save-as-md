@@ -67,6 +67,32 @@ export function startServer() {
           <div id="cover" popover="manual"></div>
           <script>document.getElementById('cover').showPopover();</script></body></html>`);
       }
+      // A documentation library: a tree of links, one page signed out (redirects to another host),
+      // and a video on another site that must not be followed.
+      if (url.pathname === '/docs/library.html') {
+        return send(200, 'text/html; charset=utf-8', `<!doctype html><html><head><title>Docs library</title></head><body>
+          <div id="tree"><ul>
+            <li><span>Core</span><ul>
+              <li><span>Account Portal</span><ul>
+                <li><a href="/docs/page-1.html">Make a payment</a></li>
+                <li><a href="/docs/page-2.html">Manage autopay</a></li>
+              </ul></li>
+              <li><span>Online Order</span><ul><li><a href="/docs/gone.html">Online order</a></li></ul></li>
+            </ul></li>
+            <li><a href="http://127.0.0.1:${port}/video">Overview video</a></li>
+          </ul></div></body></html>`);
+      }
+      const docPage = /^\/docs\/page-(\d)\.html$/.exec(url.pathname);
+      if (docPage) {
+        const n = docPage[1];
+        return send(200, 'text/html; charset=utf-8', `<!doctype html><html><head><title>Doc ${n}</title></head><body>
+          <article><h1>Doc ${n}</h1><h2>Steps for doc ${n}</h2>${paragraphs(3)}<p><img src="/img/doc-${n}.png" width="400" height="300" alt="Screen ${n}"></p></article></body></html>`);
+      }
+      if (url.pathname === '/docs/gone.html') {
+        res.writeHead(302, { location: `http://127.0.0.1:${port}/login` });
+        return res.end();
+      }
+      if (url.pathname === '/login') return send(200, 'text/html; charset=utf-8', '<!doctype html><title>Sign in</title><p>Sign in</p>');
       if (url.pathname === '/pick.html') {
         return send(200, 'text/html; charset=utf-8', `<!doctype html><html><head><title>Pick test</title></head><body>
           <nav>Site navigation</nav>

@@ -1,4 +1,4 @@
-export function pickElement(doc = document) {
+export function pickElement(doc = document, { hint: hintText = 'Click an area to save · ↑ to widen · Esc to cancel' } = {}) {
   return new Promise((resolve) => {
     const overlay = doc.createElement('div');
     overlay.dataset.savemdPicker = 'overlay';
@@ -8,7 +8,7 @@ export function pickElement(doc = document) {
     });
     const hint = doc.createElement('div');
     hint.dataset.savemdPicker = 'hint';
-    hint.textContent = 'Click an area to save · ↑ to widen · Esc to cancel';
+    hint.textContent = hintText;
     Object.assign(hint.style, {
       position: 'fixed', top: '12px', left: '50%', transform: 'translateX(-50%)', zIndex: '2147483647',
       background: '#1f2328', color: '#f0f3f6', padding: '6px 12px', borderRadius: '6px',

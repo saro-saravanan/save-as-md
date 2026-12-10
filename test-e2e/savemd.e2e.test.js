@@ -56,13 +56,13 @@ async function open(path) {
 const toastText = (page) =>
   page.evaluate(() => document.getElementById('savemd-toast-host')?.shadowRoot?.querySelector('.text')?.textContent ?? null);
 
-async function waitForToast(page, pattern) {
+async function waitForToast(page, pattern, timeout = 30000) {
   await page.waitForFunction(
     (source) => {
       const text = document.getElementById('savemd-toast-host')?.shadowRoot?.querySelector('.text')?.textContent;
       return text && new RegExp(source).test(text);
     },
-    { timeout: 30000 },
+    { timeout },
     pattern.source,
   ).catch(async (err) => {
     throw new Error(`Expected a notice matching ${pattern}, last notice was: ${JSON.stringify(await toastText(page))}`, { cause: err });
@@ -151,6 +151,25 @@ describe('SaveMD in Chrome', () => {
     await page.close();
   });
 
+  it('copies the saved Markdown and its path from the notice, which stays open', async () => {
+    const page = await open('/fixtures/code-and-tables.html'); // undone above, so no "saved before" prompt
+    await browser.defaultBrowserContext().overridePermissions(base, ['clipboard-read']);
+    await saveWithToolbar(page);
+    const clipboard = async () => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+
+    await clickToast(page, 'copy');
+    expect(await waitForToast(page, /Markdown copied$/)).toMatch(/^Saved · .* · Markdown copied$/);
+    expect(await clipboard()).toMatch(/^---\ntitle: "Install the CLI · Example Docs"/);
+
+    await clickToast(page, 'copy-path');
+    await waitForToast(page, /path copied$/);
+    // Chrome reports the WebClips path; it still reaches the file when WebClips is linked elsewhere, as here.
+    const file = join(downloadDir, 'WebClips', `${today()} Install the CLI · Example Docs`, 'Install the CLI · Example Docs.md');
+    expect(await clipboard()).toBe(`"${file}"`);
+    expect(existsSync(file)).toBe(true);
+    await page.close();
+  });
+
   it('keeps navigation and cookie banners out of a short listing page', async () => {
     const page = await open('/fixtures/listing.html');
     await saveWithToolbar(page);
@@ -170,6 +189,33 @@ describe('SaveMD in Chrome', () => {
     expect(await readdir(clips())).toEqual(before);
     await page.close();
   });
+
+  it('saves every page linked in a picked tree into one file, after the permission notice', async () => {
+    const page = await open('/docs/library.html');
+    const tabId = await activeTabId();
+    const saving = worker.evaluate((id) => globalThis.__savemdTest.save(id, { scope: 'links' }), tabId);
+    await page.waitForSelector('[data-savemd-picker="overlay"]');
+    const box = await (await page.$('#tree')).boundingBox();
+    await page.mouse.move(box.x + 2, box.y + 2);
+    await page.mouse.click(box.x + 2, box.y + 2);
+    expect(await waitForToast(page, /^Found/)).toMatch(/^Found 3 linked pages \(1 link to other sites skipped\)\..*allowed to copy these pages/);
+    await clickToast(page, 'start');
+    expect(await waitForToast(page, /^Saved/, 60000)).toMatch(/^Saved 2 of 3 pages · 1 not saved \(listed at the end of the file\) · [\d,]+ words · 2\/2 images$/);
+    const pages = await browser.pages();
+    expect(pages.some((p) => p.url().includes('/docs/page-'))).toBe(false); // background tab closed
+
+    const { dir, files } = await savedFolder(`${today()} Docs library`);
+    expect(files).toEqual(['Docs library.md', '_source.json', 'assets', 'assets/img-01.png', 'assets/img-02.png']);
+    const md = await readFile(join(dir, 'Docs library.md'), 'utf8');
+    expect(md).toContain('## Core\n\n### Account Portal\n\n#### Make a payment\n\n');
+    expect(md).toContain('##### Steps for doc 1');
+    expect(md).toContain('![Screen 2](assets/img-02.png)');
+    expect(md).toMatch(/## Pages not saved\n\n- \[Online order\]\(.*gone\.html\): went to 127\.0\.0\.1 instead \(signed out\?\)/);
+    expect(md).not.toMatch(/Sign in|Overview video\]\(/);
+    await clickToast(page, 'folder'); // closes the notice so the save resolves
+    expect((await saving).pages).toEqual({ saved: 2, total: 3 });
+    await page.close();
+  }, 90000);
 
   it('saves only the picked area', async () => {
     const page = await open('/pick.html');

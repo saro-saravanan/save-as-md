@@ -1,7 +1,7 @@
 const HOST_ID = 'savemd-toast-host';
 const CSS = `
   .toast { position: fixed; right: 20px; bottom: 20px; z-index: 2147483647; display: flex; align-items: center; gap: 12px;
-    max-width: 520px; padding: 10px 12px 10px 14px; border-radius: 8px; border: 1px solid #3d444d;
+    max-width: 680px; padding: 10px 12px 10px 14px; border-radius: 8px; border: 1px solid #3d444d;
     background: #1f2328; color: #f0f3f6; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
     box-shadow: 0 8px 24px rgba(0,0,0,.25); }
   .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3fb950; }
@@ -10,7 +10,7 @@ const CSS = `
   .ask .dot { background: #4493f8; }
   .text { flex: 1; }
   .actions { display: flex; gap: 6px; }
-  button { font: inherit; color: #f0f3f6; background: #30363d; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button { font: inherit; color: #f0f3f6; background: #30363d; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
   button:hover { background: #484f58; }
   .close { background: transparent; padding: 2px 6px; font-size: 16px; }
   iframe { border: 0; width: 56px; height: 26px; background: transparent; color-scheme: normal; }
@@ -57,6 +57,7 @@ export function showToast({ tone = 'ok', text, actions = [], timeoutMs = 8000 },
       }
       const btn = doc.createElement('button');
       btn.textContent = action.label;
+      if (action.title) btn.title = action.title;
       btn.dataset.id = action.id;
       btn.addEventListener('click', () => close(action.id));
       root.querySelector('.actions').append(btn);

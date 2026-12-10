@@ -31,3 +31,7 @@ Rebuild with `npm run build`, then click reload on the SaveMD card in chrome://e
 | 25 | Two windows on different sites with different "On this site" modes; switch windows, right-click the button | Radio shows the focused window's site |
 | 26 | Save a Reddit thread (Reddit draws its own UI in the browser's top layer) | Notice visible above Reddit's UI |
 | 27 | Click Open in the notice | The .md opens in your default Markdown app; the notice closes |
+| 28 | Save a page, click Copy, paste into a chat; click Copy as path, paste into File Explorer's address bar | Markdown pastes with working image links; the path opens the .md; the notice stays up after each |
+| 29 | On a real docs site, expand the tree, right-click the button → Save every page linked in an area…, pick the tree | Permission notice shows the page count, time estimate and terms-of-use warning; nothing loads until "I have permission, start" |
+| 30 | Start a linked-page save of 20+ pages, keep browsing in other tabs, then click Stop and save what's done | Background tab closes; the file has the pages done so far under the tree's folder headings; the notice counts them |
+| 31 | Sign out of the site partway through a linked-page save | Remaining pages listed under "Pages not saved"; SaveMD stops after 5 failures in a row |

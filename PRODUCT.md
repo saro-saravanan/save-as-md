@@ -29,8 +29,9 @@ What you save is complete, and you know it. Reddit threads come with their comme
 ## Operating Context
 
 - One click on the toolbar button or Alt+Shift+S saves the page into `Downloads\WebClips`, one folder per page: a `.md` file, an `assets` folder of images, and the page source.
-- After saving, a notice offers Open (default Markdown app), Show folder and Undo.
-- Right-click menus: Pick an area, Copy as Markdown, per-site mode, Reddit comment depth, save selection.
+- After saving, a notice offers Open (default Markdown app), Copy (the Markdown), Copy as path, Show folder and Undo.
+- Right-click menus: Pick an area, Save every page linked in an area, Copy as Markdown, per-site mode, Reddit comment depth, save selection.
+- Save every page linked in an area: the person picks a list (documentation tree, sidebar); SaveMD shows a permission notice (terms of use, account risk, the person's responsibility) and starts only on "I have permission, start". Same-site links only, one page at a time in a background tab with the person's sign-in, into one Markdown file organized by the list's folders; pages that fail are listed, and it stops after 5 failures in a row.
 - On Windows, Options gives a one-line command to link `WebClips` to any folder.
 - Distribution: Chrome Web Store (listing pending); install from source until then.
 
