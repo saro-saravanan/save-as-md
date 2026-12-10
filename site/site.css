@@ -46,7 +46,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* The seedsman voice: condensed bracketed-serif capitals. */
 .display, .brand-name, .topnav a, .btn, .head, .kind, .almanac, .back-title, .ledger span:nth-child(odd),
-.rack-lip, .facts li, .almanac-table thead th, .almanac-table tbody th, .pledges dt, .badge, .store-status,
+.rack-lip, .facts li, .almanac-table thead th, .almanac-table tbody th, .pledges dt, .badge, .store-status, .install-sub,
 .panel-faq summary, .footer-nav, .text-link {
   font-family: var(--display); font-stretch: 72%; text-transform: uppercase;
 }
@@ -214,6 +214,7 @@ h1 .script { display: block; white-space: nowrap; font: 400 clamp(2.4rem, 4.2vw,
 
 .store-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: .05em; }
 .badge { display: inline-block; padding: 8px 12px 7px; background: var(--tomato); color: #fff; border-radius: 3px; font-weight: 800; font-size: 15px; line-height: 1; letter-spacing: .12em; box-shadow: inset 0 0 0 2px var(--tomato), inset 0 0 0 3px rgba(255, 255, 255, .65); }
+.install-sub { margin: 34px 0 8px; padding-top: 22px; border-top: 1.5px solid var(--ink); font-weight: 800; font-size: 20px; letter-spacing: .05em; line-height: 1.2; }
 .install-steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; }
 .install-steps li { counter-increment: step; position: relative; min-height: 70px; padding: 16px 0 14px 66px; border-top: 1px solid rgba(26, 42, 68, .35); }
 .install-steps li::before { content: counter(step); position: absolute; left: 0; top: 13px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--marigold); border: 2px solid var(--ink); color: var(--ink); font: 900 24px/1 var(--display); font-stretch: 70%; }
